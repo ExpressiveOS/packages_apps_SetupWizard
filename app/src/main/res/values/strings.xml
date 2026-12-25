@@ -86,6 +86,8 @@
 
     <!-- Theme page -->
     <string name="setup_theme">Theme</string>
+    <string name="pure_black_title">Pure black</string>
+    <string name="pure_black_summary">A fully black background in dark theme</string>
     <string name="theme_summary">Dark theme uses a black background to help keep battery alive longer on some screens</string>
     <string name="dark">Dark</string>
     <string name="light">Light</string>
