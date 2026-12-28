@@ -9,10 +9,12 @@ import android.app.UiModeManager
 import android.content.res.Configuration
 import android.graphics.Outline
 import android.os.Bundle
+import android.provider.Settings
 import android.view.View
 import android.view.ViewOutlineProvider
 import android.widget.ImageView
 import com.google.android.material.button.MaterialButtonToggleGroup
+import com.google.android.material.materialswitch.MaterialSwitch
 import org.lineageos.setupwizard.R
 import org.lineageos.setupwizard.base.BaseSetupWizardActivity
 import org.lineageos.setupwizard.util.updateCheckedIcons
@@ -35,6 +37,14 @@ class ThemeSettingsActivity : BaseSetupWizardActivity() {
         modeGroup.check(if (isNight) R.id.mode_dark else R.id.mode_light)
         modeGroup.updateCheckedIcons(R.drawable.ic_check)
 
+        // Pure black only applies to the dark theme, so it can only be changed while Dark is chosen.
+        val pureBlack = findViewById<MaterialSwitch>(R.id.pure_black_switch)
+        pureBlack.isChecked = Settings.Secure.getInt(contentResolver, PURE_BLACK, 0) == 1
+        pureBlack.isEnabled = isNight
+        pureBlack.setOnCheckedChangeListener { _, on ->
+            Settings.Secure.putInt(contentResolver, PURE_BLACK, if (on) 1 else 0)
+        }
+
         modeGroup.addOnButtonCheckedListener { _, checkedId, checked ->
             if (!checked) {
                 return@addOnButtonCheckedListener
@@ -42,6 +52,7 @@ class ThemeSettingsActivity : BaseSetupWizardActivity() {
             val night = checkedId == R.id.mode_dark
             modeGroup.updateCheckedIcons(R.drawable.ic_check)
             uiModeManager.setNightModeActivated(night)
+            pureBlack.isEnabled = night
         }
     }
 
@@ -82,5 +93,8 @@ class ThemeSettingsActivity : BaseSetupWizardActivity() {
         // Both taken from the preview artwork's viewport, see theme_preview_qs.xml.
         private const val PREVIEW_WIDTH = 412f
         private const val PREVIEW_CORNER_RADIUS = 28f
+
+        /** ExpressiveOS's pure black dark theme, also set from Expressive Studio. */
+        private const val PURE_BLACK = "eos_black_theme"
     }
 }

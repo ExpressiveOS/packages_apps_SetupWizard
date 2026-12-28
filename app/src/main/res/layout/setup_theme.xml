@@ -73,5 +73,44 @@
                 android:text="@string/light" />
 
         </com.google.android.material.button.MaterialButtonToggleGroup>
+
+        <!-- Pure black: ExpressiveOS's fully black dark theme (Secure eos_black_theme) -->
+        <LinearLayout
+            android:id="@+id/pure_black_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/control_card_margin_top"
+            android:baselineAligned="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="?attr/sudItemTitleStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:labelFor="@+id/pure_black_switch"
+                    android:text="@string/pure_black_title" />
+
+                <TextView
+                    style="?attr/sudItemSummaryStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/pure_black_summary" />
+            </LinearLayout>
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/pure_black_switch"
+                style="@style/SudExpressiveSwitchBarStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingEnd="0dp"
+                android:theme="@style/Theme.Material3.DynamicColors.DayNight.NoActionBar" />
+        </LinearLayout>
     </LinearLayout>
 </com.google.android.setupdesign.GlifLayout>
